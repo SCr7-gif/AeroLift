@@ -183,7 +183,7 @@ function selectComparison(i){
   barNotes.forEach((el,k)=>el.textContent=notes[k]);
 }
 choices.forEach((button,i)=>button.addEventListener('click',()=>selectComparison(i)));
-const destinations = ['top','parts','background','principle','prototype','flight','research','team'].map(id=>({
+const destinations = ['top','parts','background','research','principle','prototype','flight','team'].map(id=>({
   section: document.getElementById(id),
   link: document.querySelector('header a:not(.brand)[href="#'+id+'"]')
 }));
@@ -201,10 +201,8 @@ function updateNavigation(){
     else item.link.removeAttribute('aria-current');
   }
   if(navHeader&&darkStartEl&&darkEndEl){
-    const h=navHeader.offsetHeight*.55;
-    navHeader.classList.toggle('on-dark',darkStartEl.getBoundingClientRect().top<=h&&darkEndEl.getBoundingClientRect().bottom>h);
-    const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    navHeader.style.setProperty('--scroll',Math.min(1,Math.max(0,scrollY/max)).toFixed(4));
+    const h=navHeader.offsetHeight;
+    navHeader.classList.toggle('on-dark',darkStartEl.getBoundingClientRect().top<=h+2&&darkEndEl.getBoundingClientRect().bottom>h+2);
   }
 }
 document.querySelector('.showcase').addEventListener('assemblychange',updateNavigation);
@@ -358,7 +356,7 @@ if(!reducedMotion){
     scrollTrigger:{trigger:'#takeoff',start:'top 65%',end:'bottom 75%',scrub:.35}});
 }
 
-// Hardware gallery specular cursor sheen & Apple frosted full-screen lightbox with prev/next navigation.
+// Hardware gallery full-screen lightbox with prev/next navigation.
 {
   const lb=document.querySelector('.lightbox');
   const lbImg=lb?.querySelector('img');
@@ -394,12 +392,6 @@ if(!reducedMotion){
     document.body.style.overflow='';
   }
   frames.forEach((frame,i)=>{
-    frame.addEventListener('pointermove',e=>{
-      if(e.pointerType!=='mouse')return;
-      const r=frame.getBoundingClientRect();
-      frame.style.setProperty('--mx',(e.clientX-r.left)+'px');
-      frame.style.setProperty('--my',(e.clientY-r.top)+'px');
-    },{passive:true});
     frame.addEventListener('click',()=>openLightbox(i));
     frame.addEventListener('keydown',e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();openLightbox(i)}
@@ -414,71 +406,6 @@ if(!reducedMotion){
     if(e.key==='Escape')closeLightbox();
     if(e.key==='ArrowLeft')showSlide(lbIndex-1);
     if(e.key==='ArrowRight')showSlide(lbIndex+1);
-  });
-}
-
-// Spring contextual cursor pill & subtle magnetic button pull on desktop fine pointers.
-if(matchMedia('(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
-  const pill=document.createElement('div');
-  pill.className='smart-cursor';
-  pill.setAttribute('aria-hidden','true');
-  document.body.append(pill);
-  let mx=0,my=0,cx=0,cy=0,shown=false,curRaf=0,curLast=0,curTarget=null;
-  function detectLabel(el){
-    if(!el)return '';
-    const vp=el.closest('.exhibit .model-viewport');
-    if(vp){
-      if(vp.classList.contains('part-hover'))return '';
-      return vp.dataset.dragging?'Rotating':'Drag 360°';
-    }
-    const fl=el.closest('#flow');
-    if(fl)return fl.classList.contains('spinning')?'Spinning':'Spin rotor';
-    if(el.closest('.contact-sheet figure'))return 'Inspect';
-    const af=el.closest('#comparison .airframe');
-    if(af){
-      const btn=af.closest('button');
-      return btn?.classList.contains('viewing')?'Drag 3D':'View 3D';
-    }
-    return '';
-  }
-  function tickCursor(now){
-    curRaf=0;
-    const dt=curLast?Math.min(.05,(now-curLast)/1000):.016;
-    curLast=now;
-    const k=1-Math.exp(-dt*18);
-    cx+=(mx-cx)*k; cy+=(my-cy)*k;
-    pill.style.transform='translate3d('+cx.toFixed(1)+'px,'+(cy-26).toFixed(1)+'px,0)';
-    if(shown&&(Math.abs(mx-cx)>.35||Math.abs(my-cy)>.35))curRaf=requestAnimationFrame(tickCursor);
-    else curLast=0;
-  }
-  document.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse')return;
-    mx=e.clientX; my=e.clientY; curTarget=e.target;
-    const label=detectLabel(curTarget);
-    if(label){
-      if(!shown){cx=mx;cy=my}
-      shown=true;
-      pill.textContent=label;
-      pill.classList.add('visible');
-      pill.classList.toggle('on-dark',!!curTarget.closest('#takeoff,#flight,.bg-hero-card'));
-      if(!curRaf)curRaf=requestAnimationFrame(tickCursor);
-    }else if(shown){
-      shown=false;pill.classList.remove('visible');
-    }
-  },{passive:true});
-  document.documentElement.addEventListener('pointerleave',()=>{shown=false;pill.classList.remove('visible')});
-  window.addEventListener('scroll',()=>{if(shown){shown=false;pill.classList.remove('visible')}},{passive:true});
-
-  // Subtle magnetic pull on key action buttons.
-  document.querySelectorAll('.launch,.transport,.hero-btn').forEach(btn=>{
-    btn.addEventListener('pointermove',e=>{
-      if(e.pointerType!=='mouse')return;
-      const r=btn.getBoundingClientRect();
-      const dx=((e.clientX-r.left)/r.width-.5)*8;
-      const dy=((e.clientY-r.top)/r.height-.5)*6;
-      btn.style.transform='translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0)';
-    },{passive:true});
-    btn.addEventListener('pointerleave',()=>{btn.style.transform=''});
   });
 }
 
@@ -520,48 +447,6 @@ if(!reducedMotion && 'IntersectionObserver' in window){
       else ro.observe(el);
     }
   });
-}
-
-// Silky inertial smooth wheel scroll (Lenis-style damping, synced with GSAP ScrollTrigger).
-if(!reducedMotion&&matchMedia('(pointer:fine)').matches){
-  let targetY=scrollY, currentY=scrollY, wheelRaf=0, wheelLast=0, wheelActive=false;
-  const maxY=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
-  function stopWheel(){
-    wheelActive=false;
-    if(wheelRaf){cancelAnimationFrame(wheelRaf);wheelRaf=0}
-    wheelLast=0;
-    targetY=currentY=scrollY;
-  }
-  function stepWheel(now){
-    wheelRaf=0;
-    if(!wheelActive)return;
-    const dt=wheelLast?Math.min(.05,(now-wheelLast)/1000):.016;
-    wheelLast=now;
-    const diff=targetY-currentY;
-    if(Math.abs(diff)<.45){
-      currentY=targetY;
-      window.scrollTo({top:currentY,behavior:'instant'});
-      if(window.ScrollTrigger)ScrollTrigger.update();
-      wheelActive=false;wheelLast=0;
-      return;
-    }
-    currentY+=diff*(1-Math.exp(-dt*10.5));
-    window.scrollTo({top:currentY,behavior:'instant'});
-    if(window.ScrollTrigger)ScrollTrigger.update();
-    wheelRaf=requestAnimationFrame(stepWheel);
-  }
-  window.addEventListener('wheel',e=>{
-    if(e.ctrlKey||document.querySelector('.lightbox:not([hidden])'))return;
-    const lb=e.target.closest('details[open]');
-    if(lb&&lb.scrollHeight>lb.clientHeight)return;
-    e.preventDefault();
-    if(!wheelActive){targetY=currentY=scrollY;wheelActive=true}
-    const mult=e.deltaMode===1?32:e.deltaMode===2?innerHeight*.85:1;
-    targetY=Math.max(0,Math.min(maxY(),targetY+e.deltaY*mult));
-    if(!wheelRaf)wheelRaf=requestAnimationFrame(stepWheel);
-  },{passive:false});
-  for(const ev of ['mousedown','touchstart','keydown'])window.addEventListener(ev,stopWheel,{passive:true});
-  document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"],[data-chapter],.pin'))stopWheel()},{passive:true});
 }
 
 // One-click email copy with offline file:// fallback.
