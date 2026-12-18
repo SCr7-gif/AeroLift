@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>AeroLift</title>
+<a href="index.html#parts">Open AeroLift</a>
+<script>
+const anchor = location.hash.slice(1);
+const aliases={part1:"parts",part2:"parts",part3:"parts","design-goals":"research"};
+location.replace("index.html#"+(aliases[anchor]||anchor||"parts"));
+</script></html>

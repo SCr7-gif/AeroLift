@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="description" content="AeroLift explores rotating vanes for slow façade inspection. Explore the prototype, outdoor footage and proposed tests.">
+<title>Magnus-effect aircraft | AeroLift</title><link rel="icon" type="image/webp" href="team-emblem.webp"><link rel="stylesheet" href="style.css"></head>
+<body id="top" class="home-page"><a class="skip" href="#main">Skip to content</a>
+<header><div class="shell bar"><a href="#top" class="brand"><img class="brand-emblem" src="team-emblem.webp" alt=""><span>AeroLift</span></a>
+<nav aria-label="Main navigation"><a href="#top">Home</a><a href="#parts">Aircraft</a><a href="#background">Background</a><a href="#principle">Physics</a><a href="#prototype">Build</a><a href="#research">Research</a><a href="#team">Team</a></nav>
+<a class="launch" href="#flight">Façade pass <span>↓</span></a></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main class="shell" id="main">
+<section class="journey" aria-label="Interactive assembly">
+<div id="parts" aria-hidden="true"></div>
+<div class="showcase" data-model>
+<div class="story">
+<div class="hero-kicker">Conrad Challenge</div>
+<h1 aria-label="AeroLift"><span>Aero</span><em>Lift</em></h1>
+<p>Can a Magnus-effect aircraft make slow, close-range inspection passes more repeatable?</p>
+<dl class="specs"><div><dt>Shared shaft</dt><dd>01</dd></div><div><dt>Magnus rotors</dt><dd>02</dd></div><div><dt>CAD parts</dt><dd>40</dd></div></dl>
+<div class="hero-actions"><a href="#parts" class="hero-btn primary" data-hero-explore>Explore assembly <span>↓</span></a><a href="#takeoff" class="hero-btn ghost">Watch flight test <span>▷</span></a></div>
+</div>
+<div class="exhibit">
+<div class="exhibit-backdrop" aria-hidden="true">
+<svg viewBox="0 0 600 600" fill="none"><circle cx="300" cy="300" r="248" stroke="currentColor" stroke-width="1" stroke-dasharray="2 10"/><circle cx="300" cy="300" r="186" stroke="currentColor" stroke-width="1" opacity=".55"/><line x1="300" y1="36" x2="300" y2="62" stroke="currentColor" stroke-width="1"/><line x1="300" y1="538" x2="300" y2="564" stroke="currentColor" stroke-width="1"/><line x1="36" y1="300" x2="62" y2="300" stroke="currentColor" stroke-width="1"/><line x1="538" y1="300" x2="564" y2="300" stroke="currentColor" stroke-width="1"/></svg>
+<span>AEROLIFT</span>
+</div>
+<div class="model-viewport" tabindex="0" role="region" aria-label="Drag to rotate the aircraft in 3D or scroll to explore chapters. Use arrow keys to change chapters."></div>
+<button class="pin" data-step="2" aria-label="Explore rotors"></button>
+<button class="pin" data-step="3" aria-label="Explore frame"></button>
+<button class="pin" data-step="4" aria-label="Explore propeller"></button>
+<div class="model-status" role="status">Loading model…</div><div class="part-caption" aria-hidden="true"></div>
+</div>
+<nav class="rail" aria-label="Assembly chapters">
+<button data-chapter="0" aria-label="Full aircraft"><span>Full aircraft</span></button><button data-chapter="1" aria-label="Exploded assembly"><span>Assembly</span></button><button data-chapter="2" aria-label="Twin rotors"><span>Rotors</span></button><button data-chapter="3" aria-label="Structural frame"><span>Frame</span></button><button data-chapter="4" aria-label="Forward propulsion"><span>Propeller</span></button><button data-chapter="5" aria-label="X-Ray view"><span>X-Ray</span></button>
+</nav>
+<div class="journey-footer"><a href="#parts" id="next">Scroll to explore <span>↓</span></a><a href="#background" class="more">Why AeroLift ↘</a></div>
+</div></section>
+<section id="background" aria-labelledby="bg-heading">
+<div class="bg-head">
+  <h2 id="bg-heading">Why AeroLift <em>exists.</em></h2>
+  <p class="bg-lead">A blurred image or a gap in coverage can mean flying the same wall twice. Our first goal is a slow, repeatable inspection pass along a building façade.</p>
+</div>
+<div class="bg-bento">
+  <div class="bg-baselines">
+    <article class="bg-card">
+      <span class="bg-tag">Conventional wing</span>
+      <h3>Fixed-wing drone</h3>
+      <p>Conventional fixed-wing aircraft are efficient in cruise but require sufficient airspeed to sustain lift, limiting very slow inspection passes in calm air.</p>
+      <div class="bg-meta"><span>Key limitation</span><strong>Airspeed-dependent lift</strong></div>
+    </article>
+    <article class="bg-card">
+      <span class="bg-tag">Primary baseline</span>
+      <h3>Camera multirotor</h3>
+      <p>Multirotors can hover and capture stable imagery at low speeds. They provide the primary benchmark for our proposed inspection trials.</p>
+      <div class="bg-meta"><span>Reference platforms</span><strong>DJI Matrice 4E · Skydio X10</strong></div>
+    </article>
+  </div>
+  <article class="bg-hero-card">
+    <div class="bg-hero-top">
+      <span class="bg-tag">AeroLift approach</span>
+      <h3>Two rotors. <em>One shaft.</em></h3>
+      <p>AeroLift uses separate motors for rotor spin and forward thrust. Lift still depends on airflow, while rotor speed provides an additional control variable.</p>
+    </div>
+    <ol class="bg-specs">
+      <li><span>01</span><div><strong>Adjustable rotor spin</strong><p>Can varying rotor speed improve usable image capture during slow passes?</p></div></li>
+      <li><span>02</span><div><strong>Independent forward thrust</strong><p>Can adjusting thrust separately reduce speed variations and repeat passes?</p></div></li>
+      <li><span>03</span><div><strong>Servo-driven steering</strong><p>Can rudder control help maintain a consistent heading along the façade?</p></div></li>
+    </ol>
+  </article>
+</div>
+</section>
+<section id="principle" class="lab">
+<div class="physics-copy">
+<h2>Spin into <em>lift.</em></h2>
+<p>A spinning cylinder in crossflow experiences a force perpendicular to the airflow. Reversing its rotation reverses the force direction.</p>
+<p class="physics-note">Our prototype uses flat vanes. Their aerodynamic performance requires separate testing.</p>
+<div class="dial-control">
+<label for="rpm">Cylinder spin</label><output for="rpm" id="result">Upward force</output>
+<input type="range" min="-100" max="100" value="64" id="rpm" aria-label="Spin direction and speed">
+<div class="presets"><button data-rpm="-65">Reverse</button><button data-rpm="0">Stop</button><button data-rpm="65">Forward</button></div>
+</div></div>
+<div class="wind"><canvas id="flow" aria-label="Illustration of airflow around a cylinder"></canvas>
+<button id="motion" class="transport" aria-label="Pause airflow"></button></div>
+</section>
+<section id="prototype" aria-labelledby="build-heading">
+<h2 id="build-heading">The <em>prototype.</em></h2>
+<div class="contact-sheet">
+<figure data-media="aircraft" tabindex="0" role="button" aria-label="Inspect full assembly"><canvas aria-hidden="true"></canvas><figcaption>Full assembly</figcaption></figure>
+<figure data-media="rotor" tabindex="0" role="button" aria-label="Inspect rotor and end plate"><canvas aria-hidden="true"></canvas><figcaption>Rotor &amp; end plate</figcaption></figure>
+<figure data-media="drive" tabindex="0" role="button" aria-label="Inspect motor and propeller"><canvas aria-hidden="true"></canvas><figcaption>Motor &amp; propeller</figcaption></figure>
+</div>
+</section>
+<section id="takeoff" aria-labelledby="film-heading">
+<div class="film-title"><span>Video preview · Illustration</span><h2 id="film-heading">Flight <em>test.</em></h2><p class="test-scope">This outdoor clip shows the prototype in motion.</p></div>
+<div class="film">
+<div class="film-preview" aria-hidden="true">
+<svg viewBox="0 0 1500 660" preserveAspectRatio="xMidYMid slice">
+<path fill="#27282e" d="M0 332l105-38 68 14 190 79 148-56 66 17 82-21 134 42 170-46 109 11 212-70 90 21 126-67v442H0Z"/>
+<path fill="#1e1f24" d="M0 308l219 59 64-8 188 47 199-40 132 34 293-60 124 15 281-52v357H0Z"/>
+<path fill="#16171b" d="M0 356l113 7 186 41 118-8 176 39 228-25 103 12 335-57 92 9 149-32v318H0Z"/>
+<path fill="#101114" d="M0 417l271 16 105-5 331 27 487-25 306-39v269H0Z"/>
+<path fill="#09090b" d="M0 467h1500v193H0Z"/>
+<path fill="#18191d" d="M850 467h100l525 193H320Z"/>
+<path stroke="#a1a1a6" opacity=".45" stroke-width="3" stroke-dasharray="22 16" d="M900 476v184"/>
+</svg>
+<canvas></canvas>
+</div>
+<video muted playsinline controls preload="metadata" aria-label="AeroLift outdoor flight test" hidden></video>
+
+</div>
+</section>
+<section id="flight" data-model>
+<div class="model-viewport" role="img" aria-label="Concept animation of a moving façade inspection pass"></div>
+<div class="flight-copy">
+<p class="scene-label">Concept animation</p>
+<h2>Façade <em>pass.</em></h2>
+<p class="narration">Concept pass: the aircraft approaches in forward flight as air flows across both spinning rotors.</p>
+<dl class="flight-telemetry" aria-label="Illustrated route and drivetrain">
+<div><dt>Route</dt><dd data-route>0%</dd></div>
+<div><dt>Heading vs. wall</dt><dd data-heading>0°</dd></div>
+<div><dt>Rotor drive</dt><dd>Shared shaft</dd></div>
+</dl>
+<p class="model-status" role="status"></p></div>
+<div class="flight-cams" role="group" aria-label="Flight camera angle"><button type="button" data-cam="chase" aria-pressed="true">Track</button><button type="button" data-cam="wingtip" aria-pressed="false">Wingtip</button><button type="button" data-cam="orbit" aria-pressed="false">Orbit</button><button type="button" data-cam="top" aria-pressed="false">Top</button></div>
+<div class="deck">
+<button class="transport flight-play" aria-label="Play flight"></button>
+<div class="sequence">
+<input type="range" step="0.01" min="0" class="flight-progress" aria-label="Flight timeline" max="18" value="0">
+<div class="stops"><button data-time="0">Approach</button><button data-time="4.5">Scan</button><button data-time="9">Turn</button><button data-time="13.5">Exit</button></div>
+</div></div>
+</section>
+<section id="research"><div class="page-heading">
+<h2>Three approaches to <em>lift.</em></h2><p class="intro">Explore how fixed-wing aircraft, multirotors and AeroLift generate lift and control forward motion.</p></div>
+<div class="project-details research-layout">
+<section id="comparison" aria-label="Compare three aircraft approaches to lift">
+<div class="fleet-note">
+<span class="fleet-hint">Hover or drag any aircraft to inspect its 3D model</span>
+<div class="fleet-tools">
+<div class="fleet-toggle" role="group" aria-label="Aircraft view mode"><button type="button" data-fleet-mode="photo" aria-pressed="true">Photos</button><button type="button" data-fleet-mode="model" aria-pressed="false">3D models</button></div>
+<details><summary>Photo credits</summary><div>AeroLift prototype · Team photography, digitally retouched.<br><a href="https://commons.wikimedia.org/wiki/File:USGS_Team_Flies_Drones_for_Oregon_BLM_Forestry_Research_(14777817971).jpg" target="_blank" rel="noopener">USGS fixed-wing survey UAV</a> (example platform) · Bureau of Land Management Oregon and Washington · Public domain<br><a href="https://commons.wikimedia.org/wiki/File:Skydio_X10_in_flight.jpg" target="_blank" rel="noopener">Skydio X10</a> (example platform) · Alexander Kubitza / U.S. Navy · Public domain<br>External aircraft pair with simplified schematic 3D models for principle comparison.</div></details>
+</div>
+</div>
+<div class="fleet">
+<button type="button" aria-pressed="false"><span class="airframe"><img loading="lazy" src="assets/fixed-survey.jpg" alt="Civilian fixed-wing mapping drone example"><canvas aria-hidden="true"></canvas><span class="airframe-badge" aria-hidden="true"><i class="badge-dot"></i><span class="badge-label">3D</span></span></span><span class="airframe-title">Fixed-wing drone</span><span class="airframe-sub">Technology reference</span></button>
+<button type="button" aria-pressed="false"><span class="airframe"><img loading="lazy" src="assets/skydio-x10.jpg" alt="Skydio X10 camera multirotor in flight"><canvas aria-hidden="true"></canvas><span class="airframe-badge" aria-hidden="true"><i class="badge-dot"></i><span class="badge-label">3D</span></span></span><span class="airframe-title">Camera multirotor</span><span class="airframe-sub">Primary baseline</span></button>
+<button type="button" data-platform="aerolift" aria-pressed="true"><span class="airframe"><img loading="lazy" src="assets/aircraft.png" alt="AeroLift Magnus-effect experimental prototype"><canvas aria-hidden="true"></canvas><span class="airframe-badge" aria-hidden="true"><i class="badge-dot"></i><span class="badge-label">3D</span></span></span><span class="airframe-title">AeroLift</span><span class="airframe-sub">Experimental prototype</span></button>
+</div>
+<div class="tradeoff" aria-live="polite">
+<div class="tradeoff-copy"><h3>Adjustable rotor spin</h3><p>AeroLift uses a shared rotor shaft and a separate forward propeller. Its low-speed aerodynamic performance remains to be measured.</p></div>
+<div class="tradeoff-bars" aria-label="Aircraft design features">
+<div class="metric-head"><span>Lift source</span><em data-bar-note="0">Rotating vanes in airflow (proposed)</em></div>
+<div class="metric-head"><span>Forward thrust</span><em data-bar-note="1">Separate propeller</em></div>
+<div class="metric-head"><span>Role in study</span><em data-bar-note="2">Experimental prototype</em></div>
+</div></div>
+</section>
+<section id="metrics" aria-labelledby="plan-title">
+<h2 id="plan-title">Test <em>plan.</em></h2>
+<p class="plan-intro">We plan to compare AeroLift with a camera multirotor on the same outdoor façade route, using matched payloads, image requirements and similar wind conditions.</p>
+<div class="plan-menu"><article class="test-row"><h3><span>01</span>Lift &amp; drag</h3><p>Measure lift and drag at different airspeeds and rotor speeds.</p></article>
+<article class="test-row"><h3><span>02</span>Flight stability</h3><p>Track speed consistency, heading error and distance from the façade.</p></article>
+<article class="test-row"><h3><span>03</span>Image quality</h3><p>Compare usable images, coverage, sharpness and repeat passes.</p></article>
+<article class="test-row"><h3><span>04</span>Energy use</h3><p>Measure watt-hours per accepted inspection pass, including repeat attempts.</p></article>
+</div>
+</section>
+<div class="research-outlook"><section class="outlook-card" aria-labelledby="potential-applications">
+<span class="outlook-kicker">Target markets</span>
+<h2 id="potential-applications">Who would <em>use it?</em></h2>
+<p>Our first focus is outdoor façade inspection, starting with teams that need consistent coverage across repeated passes.</p>
+<ul class="outlook-list">
+<li><strong>Building inspection teams</strong><span>Potential end users and early pilot partners operating repeatable exterior routes.</span></li>
+<li><strong>Commercial drone manufacturers</strong><span>Potential integration partners evaluating how the rotor drive fits an inspection platform.</span></li>
+<li><strong>Aerospace research laboratories</strong><span>Potential testing partners supporting aerodynamic measurement and flight validation.</span></li>
+</ul>
+</section>
+<section class="outlook-card" aria-labelledby="commercial-path">
+<span class="outlook-kicker">Go-to-market</span>
+<h2 id="commercial-path">One route. One baseline. <em>One pilot.</em></h2>
+<p>Adoption depends on measurable gains over a camera multirotor in usable images, repeat passes or energy per accepted pass.</p>
+<ol class="outlook-steps">
+<li><em>01</em><div><strong>Discovery</strong><span>Identify a repeatable inspection route and operator requirements.</span></div></li>
+<li><em>02</em><div><strong>Validation</strong><span>Compare AeroLift with a camera multirotor under matched conditions.</span></div></li>
+<li><em>03</em><div><strong>Commercial pilot</strong><span>Offer a paid trial if agreed performance targets are met.</span></div></li>
+</ol>
+</section></div>
+</div></section>
+<section id="team" aria-labelledby="team-title"><div class="page-heading"><h2 id="team-title">Meet the <em>team.</em></h2></div>
+<div class="portraits">
+<article class="portrait">
+  <div class="portrait-art"><img src="team/anders.jpg" alt="Portrait of Anders"></div>
+  <div class="portrait-text">
+    <h3>Anders</h3>
+    <div id="bio-anders" class="biography"><div><strong>Team Leader &amp; Theoretical Mechanics Analysis</strong><ul class="role-list"><li>Allocate roles to the team members</li><li>Responsible for programming</li><li>Participate in competition presentations, and presentation PPTs</li></ul></div></div>
+  </div>
+</article>
+<article class="portrait">
+  <div class="portrait-art"><img src="team/eleven.jpg" alt="Portrait of Eleven"></div>
+  <div class="portrait-text">
+    <h3>Eleven</h3>
+    <div id="bio-eleven" class="biography"><div><strong>Prototype Development and Testing Engineer</strong><ul class="role-list"><li>Mechanical design</li><li>Prototype fabrication and assembly</li><li>Flight test</li><li>Production of project demo video</li></ul></div></div>
+  </div>
+</article>
+<article class="portrait">
+  <div class="portrait-art"><img src="team/mark.jpg" alt="Portrait of Mark"></div>
+  <div class="portrait-text">
+    <h3>Mark</h3>
+    <div id="bio-mark" class="biography"><div><strong>Theoretical Modeling &amp; Website Development</strong><ul class="role-list"><li>Contribute to early-stage theoretical modeling of the Magnus-effect aircraft.</li><li>Design and develop the AeroLift competition website.</li><li>Integrate an interactive 3D aircraft viewer and an animated flight demonstration into the website.</li></ul></div></div>
+  </div>
+</article>
+</div>
+<!-- Replace the placeholder email address below with your team's real email -->
+<div id="contact" class="contact-card" aria-labelledby="contact-title">
+  <div class="contact-copy">
+    <span class="outlook-kicker">Contact</span>
+    <h2 id="contact-title">Get in <em>touch.</em></h2>
+    <p>Questions from judges, aerospace partners, or fellow builders? Reach the AeroLift team directly.</p>
+  </div>
+  <div class="contact-actions">
+    <a class="contact-mail" href="mailto:contact@aerolift.org">contact@aerolift.org</a>
+    <div class="contact-buttons">
+      <a class="hero-btn primary" href="mailto:contact@aerolift.org">Send email <span>↗</span></a>
+      <button type="button" class="hero-btn ghost" data-copy-email>Copy email</button>
+    </div>
+  </div>
+</div>
+</section>
+</main><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="assets/airframe-v6.js"></script><script defer src="viewer.js"></script>
+<footer class="shell"><span class="footer-brand">AeroLift · Conrad Challenge project</span><nav class="footer-nav" aria-label="Footer navigation"><a href="#parts">Aircraft</a><a href="#background">Background</a><a href="#principle">Physics</a><a href="#prototype">Build</a><a href="#research">Research</a><a href="#team">Team</a><a href="#contact">Contact</a></nav><a class="footer-top" href="#top">Back to top ↑</a></footer>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Hardware close-up"><div class="lightbox-card"><button type="button" class="lightbox-close" aria-label="Close close-up">×</button><button type="button" class="lightbox-nav prev" aria-label="Previous photo">‹</button><button type="button" class="lightbox-nav next" aria-label="Next photo">›</button><img src="" alt=""><div class="lightbox-meta"><p class="lightbox-caption"></p><span class="lightbox-count"></span></div></div></div>
+<script src="assets/media.js"></script><script defer src="site.js"></script></body></html>
